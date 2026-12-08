@@ -8,6 +8,10 @@ if (TEXT.length < 1 || TEXT.length > 280) {
   throw new Error("entry text length out of range");
 }
 
+if (TEXT.trim().length < 1) {
+  throw new Error("entry text is only whitespace");
+}
+
 const botDir = process.env.MAKEFUN_BOT_DIR as string;
 const outputDirRaw = process.env.MAKEFUN_OUTPUT_DIR as string;
 const outputDir = path.isAbsolute(outputDirRaw) ? outputDirRaw : path.join(botDir, outputDirRaw);
